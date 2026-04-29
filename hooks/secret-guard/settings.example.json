@@ -1,0 +1,28 @@
+{
+  "_comment": "Example wiring for ~/.claude/settings.json. Copy the `hooks` block into your settings; the hook script must be executable and at the path you reference (replace ~/.claude/hooks/secret-guard.py with wherever you install it).",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "~/.claude/hooks/secret-guard.py" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|Read|Grep",
+        "hooks": [
+          { "type": "command", "command": "~/.claude/hooks/secret-guard.py" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "~/.claude/hooks/secret-guard.py" }
+        ]
+      }
+    ]
+  }
+}
